@@ -94,6 +94,35 @@ begin
   end;
 end;
 
+
+procedure EliminarOcurrencias(var lista: Pnodo; numero: integer);
+var
+    anterior, actual: Pnodo;
+    encontre: boolean;
+begin
+    anterior:= nil;
+    actual:= lista;
+    while (actual <> nil) do begin
+        encontre:= false;
+        while (actual <> nil) and (not encontre) do begin
+            encontre:= actual^.dato = numero;
+            if not encontre then begin
+                anterior:= actual;
+                actual:= actual^.sig;
+            end;
+        end;
+        if encontre then begin
+            if (anterior = nil) then
+                EliminarPrimero(lista)
+            else begin
+                anterior^.sig:= actual^.sig;
+                dispose(actual);
+                actual:= anterior^.sig;
+            end;
+        end;
+    end;
+end;
+
 procedure InsertarOrdenado(var lista: Pnodo; numero: integer);
 var
     anterior, actual, nuevo: Pnodo;
@@ -124,9 +153,35 @@ begin
 end;
 
 
+procedure LiberarLista(var lista: Pnodo);
+begin
+    while (lista <> nil) do
+        EliminarPrimero(lista);
+end;
+
+procedure ImprimirLista(lista: Pnodo);
+begin
+    while (lista <> nil) do begin
+        writeln('Codigo: ',lista^.dato);
+        lista:= lista^.sig;
+    end;
+end;
+
 var
-    lista: Pnodo;
+    codigo, codigoEliminar: integer;
+    lista: pNodo;
 begin
     lista:= nil;
-    AgregarAdelante(lista, 5);
-end;
+    write('Ingrese el codigo del producto: ');
+    readln(codigo);
+    while (codigo <> 0) do begin
+        InsertarOrdenado(lista, codigo);
+        write('Ingrese el codigo del producto: ');
+        readln(codigo);
+    end;
+    write('Ingrese el codigo del producto a eliminar de la lista: ');
+    readln(codigoEliminar);
+    EliminarOcurrencias(lista, codigoEliminar);
+    ImprimirLista(lista);
+    LiberarLista(lista);
+end.
