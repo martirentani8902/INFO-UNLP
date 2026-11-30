@@ -1,63 +1,31 @@
 program ejercicio7;
 const
-<<<<<<< HEAD:PRIMER-ANIO/CADP/Unidad-01/ejercicio7.pas
     DF = 20;
 type
     TVector = array[1..DF] of integer;
 
 procedure CargarVector(var v: TVector; var dl: integer);
-=======
-    DF = 10;
-type
-    vector = array[1..DF] of integer;
-
-procedure CargarVector(var v:vector; var dl: integer);
->>>>>>> 6082f3e7236436419ee131d23d018f9ff56b5a20:PRIMER-ANIO/CADP/ejercicio7.pas
 var
     num: integer;
 begin
     dl:= 0;
     write('Ingrese un numero: ');
     readln(num);
-<<<<<<< HEAD:PRIMER-ANIO/CADP/Unidad-01/ejercicio7.pas
     while (num <> 0) and (dl < DF) do begin
-=======
-    while (dl < DF) and (num <> 0) do begin
->>>>>>> 6082f3e7236436419ee131d23d018f9ff56b5a20:PRIMER-ANIO/CADP/ejercicio7.pas
         dl:= dl + 1;
         v[dl]:= num;
         if (dl < DF) then begin
             write('Ingrese un numero: ');
             readln(num);
-<<<<<<< HEAD:PRIMER-ANIO/CADP/Unidad-01/ejercicio7.pas
         end
     end;
 end;
 
 procedure MostrarVector(const v: TVector; const dl: integer);
-=======
-        end;
-    end;
-end;
-
-procedure CalcularMaximo(v: vector; dl: integer; var max: integer);
-var
-    i:integer;
-begin
-    max:= v[1];
-    for i:= 2 to dl do begin
-        if (v[i] > max) then
-            max:= v[i];
-    end;
-end;
-
-procedure ImprimirVector(v: vector; dl: integer);
->>>>>>> 6082f3e7236436419ee131d23d018f9ff56b5a20:PRIMER-ANIO/CADP/ejercicio7.pas
 var
     i: integer;
 begin
     for i:= 1 to dl do
-<<<<<<< HEAD:PRIMER-ANIO/CADP/Unidad-01/ejercicio7.pas
         writeln('Numero en la posicion: ',i,': ',v[i]);
 end;
 
@@ -150,22 +118,74 @@ procedure EliminarPorValor(var v:TVector;
                             var dl:integer; 
                             const num: integer; 
                             var exito: boolean);
-                            
-=======
-        writeln('Numero en la posicion ',i,': ',v[i]);
+var
+    posicion_buscado: integer;
+begin
+    posicion_buscado:= BuscarElemento(v, dl, num);
+    EliminarElemento(v, dl, posicion_buscado, exito)
 end;
 
+function BuscarElementoBinario(const v:TVector;
+                                 const dl, num: integer): integer;
 var
-    dl, max: integer;
-    numeros: vector;
+    pri, ult, medio: integer;
+    encontre: boolean;
 begin
-    CargarVector(numeros, dl);
-    if (dl > 0) then begin
-        CalcularMaximo(numeros, dl, max);
-        writeln('El mayor numero introducido es: ', max);
-    end
+    encontre:= false;
+    pri:= 1;
+    ult:= dl;
+    while (pri <= ult) and (not encontre) do begin
+        medio:= pri + (ult - pri) div 2;
+        if (num > v[medio]) then
+            pri:= medio + 1
+        else
+            if (num < v[medio]) then
+                ult:= medio - 1   
+            else
+                encontre:= true;   
+    end;
+    if encontre then
+        BuscarElementoBinario:= medio
     else
-        writeln('No se puede calcular maximo por que no se introdujeron numeros');
-    ImprimirVector(numeros,dl);
-end.
->>>>>>> 6082f3e7236436419ee131d23d018f9ff56b5a20:PRIMER-ANIO/CADP/ejercicio7.pas
+        BuscarElementoBinario:= 0;
+end;
+
+function BuscarPosicionInsercion(
+    const v:TVector; 
+    const dl, num: integer;
+): integer;
+var
+    pos: integer;
+    parar: boolean;
+begin
+    parar:= false;
+    pos:= 1;
+    while (pos <= dl) and (not parar) do begin
+        if num > v[pos] then
+            pos:= pos + 1
+        else
+            parar:= true;
+    end;
+    BuscarPosicionInsercion:= pos;
+end;
+
+function BuscarPosicionInsercionBinaria(const v: TVector; const dl, num: integer): integer;
+var
+    pri, ult: integer;
+begin
+    pri:= 1;
+    ult:= dl;
+    parar:= false;
+    while (pri <= ult) do begin
+        medio:= pri + (ult - pri) div 2;
+        if num > v[medio] then
+            pri:= medio + 1
+        else
+            ult:= medio - 1;
+    end;
+    if (dl <> 0) then
+        BuscarPosicionInsercionBinaria:= pri
+    else
+        BuscarPosicionInsercionBinaria:= 1  
+end;
+                            
